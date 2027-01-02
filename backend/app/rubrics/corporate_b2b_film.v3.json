@@ -1,0 +1,241 @@
+{
+  "rubric_id": "corporate_b2b_film",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "accuracy",
+      "label": "Factual accuracy",
+      "question": "Are all facts, features, figures and depictions accurate and supported by the brief?",
+      "weight": 14,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Facts, figures, features and depictions against the brief and references.",
+      "evidence": "Each claim with its timestamp and its support.",
+      "anchors": {
+        "4": "Contains a material inaccuracy.",
+        "8": "Accurate with one minor imprecision.",
+        "10": "Every fact accurate and supported."
+      },
+      "deductions": [
+        "Unsupported figure",
+        "Feature shown that does not exist"
+      ]
+    },
+    {
+      "id": "proposition",
+      "label": "Proposition",
+      "question": "Is the value proposition specific and differentiated?",
+      "weight": 11,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Specificity and differentiation.",
+      "evidence": "Where the proposition is stated.",
+      "anchors": {
+        "4": "Vague or generic proposition.",
+        "8": "Clear but not differentiated.",
+        "10": "Specific and clearly different."
+      },
+      "deductions": []
+    },
+    {
+      "id": "credibility",
+      "label": "Credibility and proof",
+      "question": "Is the message backed by proof the viewer will trust?",
+      "weight": 11,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Evidence, testimonials, data and visual truth.",
+      "evidence": "Timestamps of proof.",
+      "anchors": {
+        "4": "No proof for key claims.",
+        "8": "Some proof, not strong.",
+        "10": "Convincing proof for every key claim."
+      },
+      "deductions": [
+        "Claims without proof"
+      ]
+    },
+    {
+      "id": "message_clarity",
+      "label": "Message clarity",
+      "question": "Is the main message, benefit or offer clear and believable, with one idea at a time?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Whether a viewer could repeat the single main point after one viewing.",
+      "evidence": "Timestamps where the benefit or offer is stated or shown.",
+      "anchors": {
+        "4": "Several competing messages; the main point is lost.",
+        "8": "The main point is clear but buried or repeated loosely.",
+        "10": "One clear, specific benefit or offer that is easy to repeat."
+      },
+      "deductions": [
+        "Unsupported claims",
+        "Jargon the audience would not use"
+      ]
+    },
+    {
+      "id": "story_structure",
+      "label": "Story structure",
+      "question": "Does the story have a clear setup, development and payoff?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Narrative arc, escalation and resolution.",
+      "evidence": "Timestamps of setup, turn and payoff.",
+      "anchors": {
+        "4": "No clear structure; events feel random.",
+        "8": "Clear structure with one weak beat.",
+        "10": "A tight arc in which every beat builds to the payoff."
+      },
+      "deductions": [
+        "Missing payoff",
+        "Confusing order of events"
+      ]
+    },
+    {
+      "id": "audience_relevance",
+      "label": "Audience relevance",
+      "question": "Does the video speak to the stated audience's problem, language and setting?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Fit between people, setting, language and situation shown and the brief's audience.",
+      "evidence": "Moments that show who the video is for.",
+      "anchors": {
+        "4": "Aimed at a different audience from the brief.",
+        "8": "Right audience, but generic in setting or language.",
+        "10": "The audience would see themselves in it immediately."
+      },
+      "deductions": [
+        "Wrong age, region or language for the brief"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    },
+    {
+      "id": "voiceover_quality",
+      "label": "Voiceover quality",
+      "question": "Is the voice clear, natural, correctly pronounced and right for the brand?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, pronunciation (including Telugu and Hindi), emotion and pacing of the voice.",
+      "evidence": "Timestamps of mispronounced or unnatural lines.",
+      "anchors": {
+        "4": "Hard to understand or clearly synthetic in a distracting way.",
+        "8": "Clear and natural with one weak line.",
+        "10": "Clear, natural and perfectly suited to the brand and audience."
+      },
+      "deductions": [
+        "Mispronounced brand or product name",
+        "Robotic delivery"
+      ]
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design and mix",
+      "question": "Are music, effects and voice balanced, clean and supportive of the picture?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Mix balance, music fit, effects and technical sound quality.",
+      "evidence": "Timestamps where the mix fails or succeeds.",
+      "anchors": {
+        "4": "Music drowns the voice or the sound is distorted.",
+        "8": "Good mix with one unbalanced moment.",
+        "10": "A clean, balanced mix that lifts the picture."
+      },
+      "deductions": [
+        "Music louder than speech",
+        "Clipping or noise"
+      ]
+    },
+    {
+      "id": "editing_transitions",
+      "label": "Editing and transitions",
+      "question": "Are cuts and transitions clean, motivated and continuous?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Cut timing, continuity across cuts and transition choices.",
+      "evidence": "Timestamps of jarring or excellent cuts.",
+      "anchors": {
+        "4": "Jarring cuts or continuity breaks that confuse the viewer.",
+        "8": "Clean apart from one awkward cut.",
+        "10": "Every cut is motivated and invisible or deliberately expressive."
+      },
+      "deductions": [
+        "Jump cuts without purpose",
+        "Continuity errors across cuts"
+      ]
+    },
+    {
+      "id": "text_subtitles",
+      "label": "Text and subtitles",
+      "question": "Is all on-screen text correct, readable, in safe zones and in sync?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Spelling against the approved script, size, contrast, timing and platform safe zones.",
+      "evidence": "Frames of each text element.",
+      "anchors": {
+        "4": "Wrong or unreadable text, or text hidden by the platform interface.",
+        "8": "Correct and readable with one timing or size issue.",
+        "10": "Every word correct, readable on a phone and well timed."
+      },
+      "deductions": [
+        "Spelling errors",
+        "Text inside platform UI zones",
+        "Subtitles out of sync"
+      ]
+    },
+    {
+      "id": "cta_effectiveness",
+      "label": "Call to action",
+      "question": "Is there one clear, specific next step at the right moment?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, specificity and timing of the call to action.",
+      "evidence": "Timestamp and wording of the call to action.",
+      "anchors": {
+        "4": "No call to action, or several conflicting ones.",
+        "8": "Clear call to action that could be more specific or prominent.",
+        "10": "One specific, urgent and easy next step."
+      },
+      "deductions": [
+        "Vague call to action",
+        "Call to action shown too briefly to read"
+      ]
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [
+    "approved company facts, people, facilities and claims"
+  ],
+  "profile_guidance": [
+    "Healthcare, finance, education and property need sector-specific substantiation and legal review.",
+    "No invented patient/customer results, facilities, prices, qualifications or guarantees."
+  ]
+}

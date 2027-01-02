@@ -1,0 +1,29 @@
+Articog Creative Intelligence
+Copyright 2026 Articog Tech LLP
+
+This product includes material adapted from third-party projects:
+
+1. ABCDs Detector
+   https://github.com/google-marketing-solutions/abcds-detector
+   commit bb995ae7e2dc7bf358231d10c214bac5a5ed0d53
+   Copyright 2024 Google LLC
+   Licensed under the Apache License, Version 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0).
+   ABCDs Detector is NOT an official Google product.
+   Adapted: YouTube ABCD feature IDs and evaluation criteria, reworded, in
+   backend/app/services/ai/abcd_features.py. No source code was copied.
+
+2. video-ad-scorer
+   https://github.com/admin-selka/video-ad-scorer
+   commit 0e05dc257d768f3c689e44e0c745d43ac223fa11
+   Copyright (c) 2026 Alex Vence
+   Licensed under the MIT License (full text in docs/DEPENDENCIES.md).
+   Adapted: motion and cut-rhythm measures and the Meta policy-risk flag design.
+
+3. ContinuityGuard
+   https://github.com/RudrenduPaul/ContinuityGuard
+   commit a433f9fa766d319e4d3ad144801d05d52ad51e79
+   Licensed under the Apache License, Version 2.0.
+   Adapted: the motion-discontinuity heuristic idea. The bundled model was not used.
+
+Sora font: SIL Open Font License 1.1, see app/fonts/Sora-OFL.txt.

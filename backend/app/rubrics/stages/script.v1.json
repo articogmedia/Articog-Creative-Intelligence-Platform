@@ -1,0 +1,253 @@
+{
+  "rubric_id": "script",
+  "version": 1,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "opening_hook",
+      "label": "Opening hook",
+      "question": "Do the first lines make clear within 3 to 4 seconds what the video is about?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Do the first lines make clear within 3 to 4 seconds what the video is about?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Unclear until after 6 seconds.",
+        "8": "Clear by 4 to 5 seconds.",
+        "10": "Clear within 3 seconds with a reason to stay."
+      },
+      "deductions": []
+    },
+    {
+      "id": "story_structure",
+      "label": "Story structure",
+      "question": "Is there a clear setup, development and payoff?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is there a clear setup, development and payoff?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "No structure.",
+        "8": "Structure with a weak beat.",
+        "10": "Tight structure."
+      },
+      "deductions": []
+    },
+    {
+      "id": "brief_alignment",
+      "label": "Client brief alignment",
+      "question": "Does the script deliver everything the brief requires?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Does the script deliver everything the brief requires?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Misses requirements.",
+        "8": "One gap.",
+        "10": "Complete."
+      },
+      "deductions": []
+    },
+    {
+      "id": "audience_relevance",
+      "label": "Audience relevance",
+      "question": "Does it speak the audience's language and situation?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it speak the audience's language and situation?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Wrong audience.",
+        "8": "Generic.",
+        "10": "Sharply relevant."
+      },
+      "deductions": []
+    },
+    {
+      "id": "emotional_engagement",
+      "label": "Emotional engagement",
+      "question": "Does it engage emotionally?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it engage emotionally?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Flat.",
+        "8": "Some engagement.",
+        "10": "Strong engagement."
+      },
+      "deductions": []
+    },
+    {
+      "id": "dialogue_naturalness",
+      "label": "Dialogue naturalness",
+      "question": "Does dialogue sound like real people?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does dialogue sound like real people?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Stilted.",
+        "8": "Mostly natural.",
+        "10": "Completely natural."
+      },
+      "deductions": []
+    },
+    {
+      "id": "message_clarity",
+      "label": "Message clarity",
+      "question": "Is the main message clear and single-minded?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the main message clear and single-minded?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Several competing messages.",
+        "8": "Clear but buried.",
+        "10": "One clear message."
+      },
+      "deductions": []
+    },
+    {
+      "id": "scene_transitions",
+      "label": "Scene transitions",
+      "question": "Do scenes flow logically?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Do scenes flow logically?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Jumps confuse.",
+        "8": "Mostly smooth.",
+        "10": "Seamless."
+      },
+      "deductions": []
+    },
+    {
+      "id": "pacing",
+      "label": "Pacing",
+      "question": "Is the pace right for the duration and format?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the pace right for the duration and format?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Too slow or rushed.",
+        "8": "One uneven stretch.",
+        "10": "Perfect pace."
+      },
+      "deductions": []
+    },
+    {
+      "id": "product_integration",
+      "label": "Product integration",
+      "question": "Is the product integrated naturally?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the product integrated naturally?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Forced or missing.",
+        "8": "Present but awkward.",
+        "10": "Natural and central."
+      },
+      "deductions": []
+    },
+    {
+      "id": "brand_voice",
+      "label": "Brand voice",
+      "question": "Does it match the brand's tone of voice?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it match the brand's tone of voice?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Off-tone.",
+        "8": "Mostly on-tone.",
+        "10": "Perfect brand voice."
+      },
+      "deductions": []
+    },
+    {
+      "id": "call_to_action",
+      "label": "Call to action",
+      "question": "Is there one specific next step?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is there one specific next step?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "None or several.",
+        "8": "Present, could be sharper.",
+        "10": "Specific and urgent."
+      },
+      "deductions": []
+    },
+    {
+      "id": "duration_fit",
+      "label": "Duration optimisation",
+      "question": "Does the script fit the target duration at a natural speaking pace?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does the script fit the target duration at a natural speaking pace?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Far over or under.",
+        "8": "Within 15%.",
+        "10": "Fits exactly."
+      },
+      "deductions": []
+    },
+    {
+      "id": "production_feasibility",
+      "label": "Visual production feasibility",
+      "question": "Can every scene be produced, including with AI, within budget?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Can every scene be produced, including with AI, within budget?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Several scenes infeasible.",
+        "8": "One risky scene.",
+        "10": "Fully feasible."
+      },
+      "deductions": []
+    },
+    {
+      "id": "language_accuracy",
+      "label": "Grammar and language accuracy",
+      "question": "Is the language correct in English, Hindi or Telugu?",
+      "weight": 3,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the language correct in English, Hindi or Telugu?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Several errors.",
+        "8": "One error.",
+        "10": "Flawless."
+      },
+      "deductions": []
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "This rubric reviews a script before production continues."
+  ]
+}

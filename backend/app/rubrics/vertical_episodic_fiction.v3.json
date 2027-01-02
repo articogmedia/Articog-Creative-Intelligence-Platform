@@ -1,0 +1,256 @@
+{
+  "rubric_id": "vertical_episodic_fiction",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "character_consistency",
+      "label": "Character consistency",
+      "question": "Do characters match the approved character references in every shot?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Face, body, age, wardrobe, hair and accessories against the locked character sheets and across shots.",
+      "evidence": "Frames compared with the approved reference.",
+      "anchors": {
+        "4": "A main character changes face or wardrobe between shots.",
+        "8": "Consistent apart from one small detail change.",
+        "10": "Identical to the approved references in every shot."
+      },
+      "deductions": [
+        "Face drift",
+        "Wardrobe or hair change",
+        "Age change"
+      ]
+    },
+    {
+      "id": "opening_hook",
+      "label": "Opening hook",
+      "question": "Do the first 3 to 4 seconds make clear what the video is about and give a reason to keep watching?",
+      "weight": 11,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "How fast the viewer learns the product, problem or result, and whether the opening stops the scroll.",
+      "evidence": "Timestamp of the first frame or line that states the product, problem or result.",
+      "anchors": {
+        "4": "It is unclear what the video is about until after 6 seconds.",
+        "8": "Clear by 4 to 5 seconds, or clear but visually weak.",
+        "10": "Within 3 seconds the viewer knows what it is about and has a reason to stay."
+      },
+      "deductions": [
+        "Story-style build-up before the product or problem appears",
+        "Logo-only or abstract opening",
+        "Opening text unreadable on a phone"
+      ]
+    },
+    {
+      "id": "dramatic_beat",
+      "label": "Dramatic beat",
+      "question": "Does the episode land a clear dramatic beat?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Strength of the episode's main beat.",
+      "evidence": "Timestamp of the beat.",
+      "anchors": {
+        "4": "No clear beat.",
+        "8": "A beat that lands softly.",
+        "10": "A beat that lands hard."
+      },
+      "deductions": []
+    },
+    {
+      "id": "emotional_impact",
+      "label": "Emotional impact",
+      "question": "Does the video create the intended emotional response?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Strength and fit of the emotional response.",
+      "evidence": "Moments where emotion builds or lands.",
+      "anchors": {
+        "4": "Little or no emotional response.",
+        "8": "Clear emotional response with one flat stretch.",
+        "10": "A strong, earned response that suits the brand."
+      },
+      "deductions": [
+        "Forced or mismatched emotion"
+      ]
+    },
+    {
+      "id": "cliffhanger",
+      "label": "Cliffhanger and payoff",
+      "question": "Does the episode end on a hook that makes viewers want the next one?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Strength of the ending hook.",
+      "evidence": "The last 10 seconds.",
+      "anchors": {
+        "4": "No reason to watch the next episode.",
+        "8": "A mild hook.",
+        "10": "Viewers must watch the next one."
+      },
+      "deductions": []
+    },
+    {
+      "id": "story_structure",
+      "label": "Story structure",
+      "question": "Does the story have a clear setup, development and payoff?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Narrative arc, escalation and resolution.",
+      "evidence": "Timestamps of setup, turn and payoff.",
+      "anchors": {
+        "4": "No clear structure; events feel random.",
+        "8": "Clear structure with one weak beat.",
+        "10": "A tight arc in which every beat builds to the payoff."
+      },
+      "deductions": [
+        "Missing payoff",
+        "Confusing order of events"
+      ]
+    },
+    {
+      "id": "location_consistency",
+      "label": "Location consistency",
+      "question": "Do locations keep the same architecture, layout, lighting and props across shots?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Architecture, layout, lighting direction and background objects against the approved location sheets.",
+      "evidence": "Frames compared across shots of the same place.",
+      "anchors": {
+        "4": "The same place looks like a different place between shots.",
+        "8": "Consistent with one small background change.",
+        "10": "The location is unmistakably the same throughout."
+      },
+      "deductions": [
+        "Lighting direction flips",
+        "Background objects appear or disappear"
+      ]
+    },
+    {
+      "id": "pacing_retention",
+      "label": "Pacing and retention",
+      "question": "Does the pacing hold attention to the end without dead spots or rushed information?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shot length, information density and dead stretches across the timeline.",
+      "evidence": "Timestamps of slow or overloaded stretches.",
+      "anchors": {
+        "4": "Long dead stretches or so dense it cannot be followed.",
+        "8": "Mostly well paced with one slow or rushed stretch.",
+        "10": "Every second earns its place; attention holds to the end."
+      },
+      "deductions": [
+        "Static stretch of 3 seconds or more with no reason",
+        "Opening slower than the format allows"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    },
+    {
+      "id": "lip_sync",
+      "label": "Lip sync",
+      "question": "Do lips match the speech throughout?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Lip movement against audio.",
+      "evidence": "Timestamps of drift.",
+      "anchors": {
+        "4": "Visible drift in most lines.",
+        "8": "One line slightly out.",
+        "10": "Perfect sync."
+      },
+      "deductions": [
+        "Lip drift over 2 frames"
+      ]
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design and mix",
+      "question": "Are music, effects and voice balanced, clean and supportive of the picture?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Mix balance, music fit, effects and technical sound quality.",
+      "evidence": "Timestamps where the mix fails or succeeds.",
+      "anchors": {
+        "4": "Music drowns the voice or the sound is distorted.",
+        "8": "Good mix with one unbalanced moment.",
+        "10": "A clean, balanced mix that lifts the picture."
+      },
+      "deductions": [
+        "Music louder than speech",
+        "Clipping or noise"
+      ]
+    },
+    {
+      "id": "text_subtitles",
+      "label": "Text and subtitles",
+      "question": "Is all on-screen text correct, readable, in safe zones and in sync?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Spelling against the approved script, size, contrast, timing and platform safe zones.",
+      "evidence": "Frames of each text element.",
+      "anchors": {
+        "4": "Wrong or unreadable text, or text hidden by the platform interface.",
+        "8": "Correct and readable with one timing or size issue.",
+        "10": "Every word correct, readable on a phone and well timed."
+      },
+      "deductions": [
+        "Spelling errors",
+        "Text inside platform UI zones",
+        "Subtitles out of sync"
+      ]
+    },
+    {
+      "id": "color_grading",
+      "label": "Colour grading",
+      "question": "Is the colour grade consistent across shots and right for the brand and mood?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shot-to-shot colour and exposure match, skin tones and brand colours.",
+      "evidence": "Frames from shots that should match.",
+      "anchors": {
+        "4": "Shots clearly do not match; skin tones look wrong.",
+        "8": "Consistent with one shot slightly off.",
+        "10": "A consistent, deliberate grade that suits the brand."
+      },
+      "deductions": [
+        "Shot-to-shot colour jumps",
+        "Unnatural skin tones"
+      ]
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [
+    "series bible, episode continuity"
+  ],
+  "profile_guidance": []
+}

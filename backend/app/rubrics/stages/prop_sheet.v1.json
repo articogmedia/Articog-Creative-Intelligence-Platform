@@ -1,0 +1,205 @@
+{
+  "rubric_id": "prop_sheet",
+  "version": 1,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "product_geometry",
+      "label": "Product geometry",
+      "question": "Is the shape exactly the client's real product?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Is the shape exactly the client's real product?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Product geometry is weak or missing in key views.",
+        "8": "Product geometry is good with one gap.",
+        "10": "Product geometry is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "reference_accuracy",
+      "label": "Reference accuracy",
+      "question": "Does it match the client's official product references?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Does it match the client's official product references?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Reference accuracy is weak or missing in key views.",
+        "8": "Reference accuracy is good with one gap.",
+        "10": "Reference accuracy is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "logo_accuracy",
+      "label": "Brand and logo accuracy",
+      "question": "Is the logo exact in shape, colour and placement?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Is the logo exact in shape, colour and placement?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Brand and logo accuracy is weak or missing in key views.",
+        "8": "Brand and logo accuracy is good with one gap.",
+        "10": "Brand and logo accuracy is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "packaging_labels",
+      "label": "Packaging and label accuracy",
+      "question": "Are packaging and label text exact?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Are packaging and label text exact?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Packaging and label accuracy is weak or missing in key views.",
+        "8": "Packaging and label accuracy is good with one gap.",
+        "10": "Packaging and label accuracy is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "color_accuracy",
+      "label": "Colour accuracy",
+      "question": "Is the colour exactly the real product's?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the colour exactly the real product's?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Colour accuracy is weak or missing in key views.",
+        "8": "Colour accuracy is good with one gap.",
+        "10": "Colour accuracy is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "material_texture",
+      "label": "Material and texture",
+      "question": "Are materials and textures correct?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are materials and textures correct?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Material and texture is weak or missing in key views.",
+        "8": "Material and texture is good with one gap.",
+        "10": "Material and texture is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "size_proportions",
+      "label": "Size and proportions",
+      "question": "Are proportions correct?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are proportions correct?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Size and proportions is weak or missing in key views.",
+        "8": "Size and proportions is good with one gap.",
+        "10": "Size and proportions is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "functional_accuracy",
+      "label": "Functional accuracy",
+      "question": "Are buttons, ports and moving parts correct and functional-looking?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are buttons, ports and moving parts correct and functional-looking?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Functional accuracy is weak or missing in key views.",
+        "8": "Functional accuracy is good with one gap.",
+        "10": "Functional accuracy is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "angle_consistency",
+      "label": "Multiple angle consistency",
+      "question": "Is the product identical across angles?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the product identical across angles?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Multiple angle consistency is weak or missing in key views.",
+        "8": "Multiple angle consistency is good with one gap.",
+        "10": "Multiple angle consistency is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "scale",
+      "label": "Scale relative to characters",
+      "question": "Is the scale right next to a person?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the scale right next to a person?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Scale relative to characters is weak or missing in key views.",
+        "8": "Scale relative to characters is good with one gap.",
+        "10": "Scale relative to characters is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "handling_feasibility",
+      "label": "Physical handling feasibility",
+      "question": "Can it be held and used naturally?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Can it be held and used naturally?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Physical handling feasibility is weak or missing in key views.",
+        "8": "Physical handling feasibility is good with one gap.",
+        "10": "Physical handling feasibility is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "reference_completeness",
+      "label": "Reference completeness",
+      "question": "Are all needed angles and close-ups included?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are all needed angles and close-ups included?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Reference completeness is weak or missing in key views.",
+        "8": "Reference completeness is good with one gap.",
+        "10": "Reference completeness is complete and exact in every view."
+      },
+      "deductions": []
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "This rubric reviews a props and product sheet before production continues."
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "rubric_id": "education_training",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "accuracy",
+      "label": "Factual accuracy",
+      "question": "Are all facts, features, figures and depictions accurate and supported by the brief?",
+      "weight": 16,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Facts, figures, features and depictions against the brief and references.",
+      "evidence": "Each claim with its timestamp and its support.",
+      "anchors": {
+        "4": "Contains a material inaccuracy.",
+        "8": "Accurate with one minor imprecision.",
+        "10": "Every fact accurate and supported."
+      },
+      "deductions": [
+        "Unsupported figure",
+        "Feature shown that does not exist"
+      ]
+    },
+    {
+      "id": "learning_sequence",
+      "label": "Learning sequence",
+      "question": "Does the content build from simple to complex?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Order and scaffolding of concepts.",
+      "evidence": "Concept order.",
+      "anchors": {
+        "4": "Concepts jump around.",
+        "8": "Mostly well sequenced.",
+        "10": "Builds perfectly."
+      },
+      "deductions": []
+    },
+    {
+      "id": "explanation_clarity",
+      "label": "Explanation clarity",
+      "question": "Can a first-time viewer understand how it works?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity and order of the explanation.",
+      "evidence": "Timestamps of key explanation steps.",
+      "anchors": {
+        "4": "Confusing; key steps missing.",
+        "8": "Clear with one confusing step.",
+        "10": "Instantly understandable."
+      },
+      "deductions": []
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility",
+      "question": "Are captions, contrast and pace suitable for all learners?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Captions, contrast, speed.",
+      "evidence": "Frames and caption checks.",
+      "anchors": {
+        "4": "No captions; poor contrast.",
+        "8": "Accessible with small gaps.",
+        "10": "Fully accessible."
+      },
+      "deductions": []
+    },
+    {
+      "id": "pacing_retention",
+      "label": "Pacing and retention",
+      "question": "Does the pacing hold attention to the end without dead spots or rushed information?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shot length, information density and dead stretches across the timeline.",
+      "evidence": "Timestamps of slow or overloaded stretches.",
+      "anchors": {
+        "4": "Long dead stretches or so dense it cannot be followed.",
+        "8": "Mostly well paced with one slow or rushed stretch.",
+        "10": "Every second earns its place; attention holds to the end."
+      },
+      "deductions": [
+        "Static stretch of 3 seconds or more with no reason",
+        "Opening slower than the format allows"
+      ]
+    },
+    {
+      "id": "text_subtitles",
+      "label": "Text and subtitles",
+      "question": "Is all on-screen text correct, readable, in safe zones and in sync?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Spelling against the approved script, size, contrast, timing and platform safe zones.",
+      "evidence": "Frames of each text element.",
+      "anchors": {
+        "4": "Wrong or unreadable text, or text hidden by the platform interface.",
+        "8": "Correct and readable with one timing or size issue.",
+        "10": "Every word correct, readable on a phone and well timed."
+      },
+      "deductions": [
+        "Spelling errors",
+        "Text inside platform UI zones",
+        "Subtitles out of sync"
+      ]
+    },
+    {
+      "id": "voiceover_quality",
+      "label": "Voiceover quality",
+      "question": "Is the voice clear, natural, correctly pronounced and right for the brand?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, pronunciation (including Telugu and Hindi), emotion and pacing of the voice.",
+      "evidence": "Timestamps of mispronounced or unnatural lines.",
+      "anchors": {
+        "4": "Hard to understand or clearly synthetic in a distracting way.",
+        "8": "Clear and natural with one weak line.",
+        "10": "Clear, natural and perfectly suited to the brand and audience."
+      },
+      "deductions": [
+        "Mispronounced brand or product name",
+        "Robotic delivery"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    },
+    {
+      "id": "audience_relevance",
+      "label": "Audience relevance",
+      "question": "Does the video speak to the stated audience's problem, language and setting?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Fit between people, setting, language and situation shown and the brief's audience.",
+      "evidence": "Moments that show who the video is for.",
+      "anchors": {
+        "4": "Aimed at a different audience from the brief.",
+        "8": "Right audience, but generic in setting or language.",
+        "10": "The audience would see themselves in it immediately."
+      },
+      "deductions": [
+        "Wrong age, region or language for the brief"
+      ]
+    },
+    {
+      "id": "opening_hook",
+      "label": "Opening hook",
+      "question": "Do the first 3 to 4 seconds make clear what the video is about and give a reason to keep watching?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "How fast the viewer learns the product, problem or result, and whether the opening stops the scroll.",
+      "evidence": "Timestamp of the first frame or line that states the product, problem or result.",
+      "anchors": {
+        "4": "It is unclear what the video is about until after 6 seconds.",
+        "8": "Clear by 4 to 5 seconds, or clear but visually weak.",
+        "10": "Within 3 seconds the viewer knows what it is about and has a reason to stay."
+      },
+      "deductions": [
+        "Story-style build-up before the product or problem appears",
+        "Logo-only or abstract opening",
+        "Opening text unreadable on a phone"
+      ]
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design and mix",
+      "question": "Are music, effects and voice balanced, clean and supportive of the picture?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Mix balance, music fit, effects and technical sound quality.",
+      "evidence": "Timestamps where the mix fails or succeeds.",
+      "anchors": {
+        "4": "Music drowns the voice or the sound is distorted.",
+        "8": "Good mix with one unbalanced moment.",
+        "10": "A clean, balanced mix that lifts the picture."
+      },
+      "deductions": [
+        "Music louder than speech",
+        "Clipping or noise"
+      ]
+    },
+    {
+      "id": "editing_transitions",
+      "label": "Editing and transitions",
+      "question": "Are cuts and transitions clean, motivated and continuous?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Cut timing, continuity across cuts and transition choices.",
+      "evidence": "Timestamps of jarring or excellent cuts.",
+      "anchors": {
+        "4": "Jarring cuts or continuity breaks that confuse the viewer.",
+        "8": "Clean apart from one awkward cut.",
+        "10": "Every cut is motivated and invisible or deliberately expressive."
+      },
+      "deductions": [
+        "Jump cuts without purpose",
+        "Continuity errors across cuts"
+      ]
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [
+    "learning objectives, approved script"
+  ],
+  "profile_guidance": [
+    "Healthcare, finance, education and property need sector-specific substantiation and legal review.",
+    "No invented patient/customer results, facilities, prices, qualifications or guarantees.",
+    "For accessibility assess caption accuracy, contrast, readability, sound-off clarity and audio-description deliverables."
+  ]
+}

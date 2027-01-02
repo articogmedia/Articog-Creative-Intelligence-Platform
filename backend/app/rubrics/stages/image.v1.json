@@ -1,0 +1,253 @@
+{
+  "rubric_id": "image",
+  "version": 1,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "composition",
+      "label": "Visual composition",
+      "question": "Is the composition strong and purposeful?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the composition strong and purposeful?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Weak composition.",
+        "8": "Good with one issue.",
+        "10": "Excellent composition."
+      },
+      "deductions": []
+    },
+    {
+      "id": "style_fidelity",
+      "label": "Photorealism or intended style",
+      "question": "Does it achieve the intended style convincingly?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it achieve the intended style convincingly?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Style fails.",
+        "8": "Mostly achieved.",
+        "10": "Perfect style."
+      },
+      "deductions": []
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting quality",
+      "question": "Is lighting natural, motivated and flattering?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is lighting natural, motivated and flattering?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Poor lighting.",
+        "8": "Good lighting.",
+        "10": "Beautiful lighting."
+      },
+      "deductions": []
+    },
+    {
+      "id": "color_grading",
+      "label": "Colour grading",
+      "question": "Is the grade right for brand and mood?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the grade right for brand and mood?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Wrong grade.",
+        "8": "Good grade.",
+        "10": "Perfect grade."
+      },
+      "deductions": []
+    },
+    {
+      "id": "character_consistency",
+      "label": "Character consistency",
+      "question": "Do characters match the locked character references?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Do characters match the locked character references?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Character differs.",
+        "8": "One small difference.",
+        "10": "Identical."
+      },
+      "deductions": []
+    },
+    {
+      "id": "product_accuracy",
+      "label": "Product accuracy",
+      "question": "Does the product match the locked product references exactly?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Does the product match the locked product references exactly?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Misrepresented.",
+        "8": "One small difference.",
+        "10": "Exact."
+      },
+      "deductions": []
+    },
+    {
+      "id": "location_consistency",
+      "label": "Location consistency",
+      "question": "Does the location match the locked location references?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does the location match the locked location references?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Different place.",
+        "8": "Small differences.",
+        "10": "Identical."
+      },
+      "deductions": []
+    },
+    {
+      "id": "anatomy",
+      "label": "Anatomical correctness",
+      "question": "Are hands, faces and bodies anatomically correct?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Are hands, faces and bodies anatomically correct?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Visible anatomy errors.",
+        "8": "One subtle error.",
+        "10": "Flawless."
+      },
+      "deductions": []
+    },
+    {
+      "id": "texture_material",
+      "label": "Texture and material accuracy",
+      "question": "Are textures and materials believable?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are textures and materials believable?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Plastic or smeared.",
+        "8": "Mostly believable.",
+        "10": "Perfect."
+      },
+      "deductions": []
+    },
+    {
+      "id": "perspective_depth",
+      "label": "Perspective and depth",
+      "question": "Is perspective and depth correct?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is perspective and depth correct?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Broken perspective.",
+        "8": "Minor issue.",
+        "10": "Correct."
+      },
+      "deductions": []
+    },
+    {
+      "id": "background_consistency",
+      "label": "Background consistency",
+      "question": "Is the background clean and consistent?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the background clean and consistent?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Artifacts in background.",
+        "8": "Minor issue.",
+        "10": "Clean."
+      },
+      "deductions": []
+    },
+    {
+      "id": "brand_alignment",
+      "label": "Brand alignment",
+      "question": "Does it follow the brand kit?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it follow the brand kit?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Off-brand.",
+        "8": "Mostly on-brand.",
+        "10": "On-brand."
+      },
+      "deductions": []
+    },
+    {
+      "id": "prompt_adherence",
+      "label": "Prompt adherence",
+      "question": "Does it show what the prompt and shot list asked for?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it show what the prompt and shot list asked for?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Misses key elements.",
+        "8": "One element missing.",
+        "10": "Everything present."
+      },
+      "deductions": []
+    },
+    {
+      "id": "technical_quality",
+      "label": "Technical image quality",
+      "question": "Is it sharp, clean and high enough resolution?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is it sharp, clean and high enough resolution?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Blurry or noisy.",
+        "8": "Good quality.",
+        "10": "Excellent quality."
+      },
+      "deductions": []
+    },
+    {
+      "id": "typography_logo",
+      "label": "Typography and logo accuracy",
+      "question": "Is all text and every logo correct?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is all text and every logo correct?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Garbled text or wrong logo.",
+        "8": "One small error.",
+        "10": "Perfect."
+      },
+      "deductions": []
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "This rubric reviews a image before production continues."
+  ]
+}

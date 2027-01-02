@@ -1,0 +1,23 @@
+node_modules
+.next
+.env
+.env.local
+.env.*.local
+.venv
+__pycache__
+*.pyc
+.DS_Store
+storage/
+backend/private_assets/
+backend/.env
+backend/articog.db
+*.db
+
+tsconfig.tsbuildinfo
+
+# Pilot evaluation data (never commit real videos or results)
+pilot_results/
+pilot_videos/
+backend/pilot_results/
+backend/pilot_videos/
+docs/SPEC.md

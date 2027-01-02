@@ -1,0 +1,241 @@
+{
+  "rubric_id": "documentary_testimonial",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "accuracy",
+      "label": "Factual accuracy",
+      "question": "Are all facts, features, figures and depictions accurate and supported by the brief?",
+      "weight": 14,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Facts, figures, features and depictions against the brief and references.",
+      "evidence": "Each claim with its timestamp and its support.",
+      "anchors": {
+        "4": "Contains a material inaccuracy.",
+        "8": "Accurate with one minor imprecision.",
+        "10": "Every fact accurate and supported."
+      },
+      "deductions": [
+        "Unsupported figure",
+        "Feature shown that does not exist"
+      ]
+    },
+    {
+      "id": "consent_representation",
+      "label": "Consent and fair representation",
+      "question": "Are people represented fairly, with consent recorded?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Representation and the consent record.",
+      "evidence": "Moments and consent record.",
+      "anchors": {
+        "4": "Unfair or unconsented portrayal.",
+        "8": "Fair with one questionable moment.",
+        "10": "Fair, respectful and consented."
+      },
+      "deductions": []
+    },
+    {
+      "id": "authenticity",
+      "label": "Authenticity",
+      "question": "Does the delivery feel real, natural and believable?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Naturalness of people, speech and situations.",
+      "evidence": "Moments that feel real or staged.",
+      "anchors": {
+        "4": "Obviously scripted or fake.",
+        "8": "Mostly natural with one stiff moment.",
+        "10": "Completely believable."
+      },
+      "deductions": [
+        "Read-out-loud delivery"
+      ]
+    },
+    {
+      "id": "story_structure",
+      "label": "Story structure",
+      "question": "Does the story have a clear setup, development and payoff?",
+      "weight": 11,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Narrative arc, escalation and resolution.",
+      "evidence": "Timestamps of setup, turn and payoff.",
+      "anchors": {
+        "4": "No clear structure; events feel random.",
+        "8": "Clear structure with one weak beat.",
+        "10": "A tight arc in which every beat builds to the payoff."
+      },
+      "deductions": [
+        "Missing payoff",
+        "Confusing order of events"
+      ]
+    },
+    {
+      "id": "message_clarity",
+      "label": "Message clarity",
+      "question": "Is the main message, benefit or offer clear and believable, with one idea at a time?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Whether a viewer could repeat the single main point after one viewing.",
+      "evidence": "Timestamps where the benefit or offer is stated or shown.",
+      "anchors": {
+        "4": "Several competing messages; the main point is lost.",
+        "8": "The main point is clear but buried or repeated loosely.",
+        "10": "One clear, specific benefit or offer that is easy to repeat."
+      },
+      "deductions": [
+        "Unsupported claims",
+        "Jargon the audience would not use"
+      ]
+    },
+    {
+      "id": "emotional_impact",
+      "label": "Emotional impact",
+      "question": "Does the video create the intended emotional response?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Strength and fit of the emotional response.",
+      "evidence": "Moments where emotion builds or lands.",
+      "anchors": {
+        "4": "Little or no emotional response.",
+        "8": "Clear emotional response with one flat stretch.",
+        "10": "A strong, earned response that suits the brand."
+      },
+      "deductions": [
+        "Forced or mismatched emotion"
+      ]
+    },
+    {
+      "id": "voiceover_quality",
+      "label": "Voiceover quality",
+      "question": "Is the voice clear, natural, correctly pronounced and right for the brand?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, pronunciation (including Telugu and Hindi), emotion and pacing of the voice.",
+      "evidence": "Timestamps of mispronounced or unnatural lines.",
+      "anchors": {
+        "4": "Hard to understand or clearly synthetic in a distracting way.",
+        "8": "Clear and natural with one weak line.",
+        "10": "Clear, natural and perfectly suited to the brand and audience."
+      },
+      "deductions": [
+        "Mispronounced brand or product name",
+        "Robotic delivery"
+      ]
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design and mix",
+      "question": "Are music, effects and voice balanced, clean and supportive of the picture?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Mix balance, music fit, effects and technical sound quality.",
+      "evidence": "Timestamps where the mix fails or succeeds.",
+      "anchors": {
+        "4": "Music drowns the voice or the sound is distorted.",
+        "8": "Good mix with one unbalanced moment.",
+        "10": "A clean, balanced mix that lifts the picture."
+      },
+      "deductions": [
+        "Music louder than speech",
+        "Clipping or noise"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    },
+    {
+      "id": "color_grading",
+      "label": "Colour grading",
+      "question": "Is the colour grade consistent across shots and right for the brand and mood?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shot-to-shot colour and exposure match, skin tones and brand colours.",
+      "evidence": "Frames from shots that should match.",
+      "anchors": {
+        "4": "Shots clearly do not match; skin tones look wrong.",
+        "8": "Consistent with one shot slightly off.",
+        "10": "A consistent, deliberate grade that suits the brand."
+      },
+      "deductions": [
+        "Shot-to-shot colour jumps",
+        "Unnatural skin tones"
+      ]
+    },
+    {
+      "id": "editing_transitions",
+      "label": "Editing and transitions",
+      "question": "Are cuts and transitions clean, motivated and continuous?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Cut timing, continuity across cuts and transition choices.",
+      "evidence": "Timestamps of jarring or excellent cuts.",
+      "anchors": {
+        "4": "Jarring cuts or continuity breaks that confuse the viewer.",
+        "8": "Clean apart from one awkward cut.",
+        "10": "Every cut is motivated and invisible or deliberately expressive."
+      },
+      "deductions": [
+        "Jump cuts without purpose",
+        "Continuity errors across cuts"
+      ]
+    },
+    {
+      "id": "text_subtitles",
+      "label": "Text and subtitles",
+      "question": "Is all on-screen text correct, readable, in safe zones and in sync?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Spelling against the approved script, size, contrast, timing and platform safe zones.",
+      "evidence": "Frames of each text element.",
+      "anchors": {
+        "4": "Wrong or unreadable text, or text hidden by the platform interface.",
+        "8": "Correct and readable with one timing or size issue.",
+        "10": "Every word correct, readable on a phone and well timed."
+      },
+      "deductions": [
+        "Spelling errors",
+        "Text inside platform UI zones",
+        "Subtitles out of sync"
+      ]
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [
+    "source log, releases"
+  ],
+  "profile_guidance": [
+    "Healthcare, finance, education and property need sector-specific substantiation and legal review.",
+    "No invented patient/customer results, facilities, prices, qualifications or guarantees."
+  ]
+}

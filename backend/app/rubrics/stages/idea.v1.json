@@ -1,0 +1,205 @@
+{
+  "rubric_id": "idea",
+  "version": 1,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "creative_originality",
+      "label": "Creative originality",
+      "question": "Is the idea fresh rather than a copy of common concepts or of Articog's past work?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the idea fresh rather than a copy of common concepts or of Articog's past work?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Generic or copied.",
+        "8": "Familiar with a fresh twist.",
+        "10": "Clearly original."
+      },
+      "deductions": []
+    },
+    {
+      "id": "brief_alignment",
+      "label": "Client brief alignment",
+      "question": "Does the idea answer everything the client brief asks for?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Does the idea answer everything the client brief asks for?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Misses key brief requirements.",
+        "8": "Answers the brief with one gap.",
+        "10": "Answers every brief requirement."
+      },
+      "deductions": []
+    },
+    {
+      "id": "business_objective",
+      "label": "Business objective alignment",
+      "question": "Would the idea achieve the client's business objective (leads, sales, awareness)?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Would the idea achieve the client's business objective (leads, sales, awareness)?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Unlikely to move the objective.",
+        "8": "Supports the objective indirectly.",
+        "10": "Built around the objective."
+      },
+      "deductions": []
+    },
+    {
+      "id": "audience_relevance",
+      "label": "Target audience relevance",
+      "question": "Is it relevant to the stated audience?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is it relevant to the stated audience?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Wrong audience.",
+        "8": "Right audience, generic insight.",
+        "10": "A sharp audience insight."
+      },
+      "deductions": []
+    },
+    {
+      "id": "hook_potential",
+      "label": "Hook potential",
+      "question": "Does the idea contain a strong opening hook?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does the idea contain a strong opening hook?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "No natural hook.",
+        "8": "A usable hook.",
+        "10": "An irresistible hook."
+      },
+      "deductions": []
+    },
+    {
+      "id": "storytelling_potential",
+      "label": "Storytelling potential",
+      "question": "Does it carry a story with a payoff?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it carry a story with a payoff?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "No story.",
+        "8": "A simple story.",
+        "10": "A story people retell."
+      },
+      "deductions": []
+    },
+    {
+      "id": "emotional_connection",
+      "label": "Emotional connection",
+      "question": "Will it make the audience feel something relevant?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Will it make the audience feel something relevant?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Emotionally flat.",
+        "8": "Some emotion.",
+        "10": "Strong, relevant emotion."
+      },
+      "deductions": []
+    },
+    {
+      "id": "brand_positioning",
+      "label": "Brand positioning",
+      "question": "Does it fit the brand's positioning and tone?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it fit the brand's positioning and tone?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Off-brand.",
+        "8": "On-brand, not distinctive.",
+        "10": "Unmistakably this brand."
+      },
+      "deductions": []
+    },
+    {
+      "id": "visual_potential",
+      "label": "Visual potential",
+      "question": "Does it suggest strong visuals?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it suggest strong visuals?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Hard to visualise.",
+        "8": "Some visual moments.",
+        "10": "Striking visual world."
+      },
+      "deductions": []
+    },
+    {
+      "id": "ai_feasibility",
+      "label": "AI production feasibility",
+      "question": "Can it be produced consistently with AI generation?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Can it be produced consistently with AI generation?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Needs shots AI cannot hold consistently.",
+        "8": "Feasible with some risky shots.",
+        "10": "Fully feasible."
+      },
+      "deductions": []
+    },
+    {
+      "id": "platform_suitability",
+      "label": "Platform suitability",
+      "question": "Does it suit the target platforms and formats?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does it suit the target platforms and formats?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Wrong for the platform.",
+        "8": "Adaptable.",
+        "10": "Native to the platform."
+      },
+      "deductions": []
+    },
+    {
+      "id": "differentiation",
+      "label": "Differentiation from competitors",
+      "question": "Is it different from competitors' ads in the library?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is it different from competitors' ads in the library?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Looks like a competitor.",
+        "8": "Somewhat different.",
+        "10": "Clearly different."
+      },
+      "deductions": []
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "This rubric reviews a idea before production continues."
+  ]
+}

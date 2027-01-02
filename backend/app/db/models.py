@@ -1,0 +1,796 @@
+from datetime import datetime, timezone
+import uuid
+
+from sqlalchemy import (
+    Boolean,
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    JSON,
+    String,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base
+
+
+def new_id() -> str:
+    return str(uuid.uuid4())
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class Project(Base):
+    __tablename__ = "projects"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "idempotency_key", name="uq_project_idempotency"),
+        Index("ix_projects_workspace_created", "workspace_id", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    idempotency_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    video_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    objective: Mapped[str] = mapped_column(String(500), nullable=False)
+    audience: Mapped[str] = mapped_column(String(500), nullable=False)
+    platform_placement: Mapped[str] = mapped_column(String(240), nullable=False)
+    territory: Mapped[str] = mapped_column(String(120), nullable=False)
+    language: Mapped[str] = mapped_column(String(120), nullable=False)
+    production_stage: Mapped[str] = mapped_column(String(40), nullable=False)
+    creative_brief: Mapped[str | None] = mapped_column(Text, nullable=True)
+    retention_days: Mapped[int] = mapped_column(Integer, default=30, server_default="30", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    assets: Mapped[list["Asset"]] = relationship(back_populates="project", cascade="all, delete-orphan")
+    jobs: Mapped[list["ReviewJob"]] = relationship(back_populates="project", cascade="all, delete-orphan")
+
+
+class Asset(Base):
+    __tablename__ = "assets"
+    __table_args__ = (
+        Index("ix_assets_project_version", "project_id", "version"),
+        UniqueConstraint("workspace_id", "idempotency_key", name="uq_asset_idempotency"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    category: Mapped[str] = mapped_column(String(48), nullable=False)
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    storage_key: Mapped[str] = mapped_column(String(1024), nullable=False, unique=True)
+    media_type: Mapped[str] = mapped_column(String(160), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    validated: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    metadata_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    uploaded_by_user_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    project: Mapped[Project] = relationship(back_populates="assets")
+    references: Mapped[list["ProjectReference"]] = relationship(
+        back_populates="asset", cascade="all, delete-orphan"
+    )
+
+
+class ProjectReference(Base):
+    __tablename__ = "project_references"
+    __table_args__ = (Index("ix_project_references_workspace_project", "workspace_id", "project_id"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id", ondelete="CASCADE"), nullable=False)
+    reference_type: Mapped[str] = mapped_column(String(48), nullable=False)
+    approved: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    asset: Mapped[Asset] = relationship(back_populates="references")
+
+
+class ReviewJob(Base):
+    __tablename__ = "review_jobs"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "idempotency_key", name="uq_job_idempotency"),
+        Index("ix_jobs_workspace_created", "workspace_id", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    main_asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id"), nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    queue_task_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    status: Mapped[str] = mapped_column(String(24), default="queued", nullable=False)
+    review_mode: Mapped[str] = mapped_column(String(24), default="standard", server_default="standard", nullable=False)
+    technical_status: Mapped[str] = mapped_column(
+        String(24), default="incomplete", server_default="incomplete", nullable=False
+    )
+    audience_risk: Mapped[str] = mapped_column(
+        String(24), default="not_assessed", server_default="not_assessed", nullable=False
+    )
+    delivery_profile_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    delivery_profile_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    reference_master_asset_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    stage: Mapped[str] = mapped_column(String(120), default="queued", nullable=False)
+    progress: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    retry_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    check_results_json: Mapped[list[dict]] = mapped_column(JSON, default=list, nullable=False)
+    ai_usage_json: Mapped[list[dict]] = mapped_column(JSON, default=list, nullable=False)
+    rubric_version: Mapped[int] = mapped_column(Integer, default=1, server_default="1", nullable=False)
+    submitted_by_user_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    error_code: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    cost_micros: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    cost_currency: Mapped[str | None] = mapped_column(String(3), nullable=True)
+    estimated_cost_micros: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    estimated_duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    cost_limit_micros: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+    project: Mapped[Project] = relationship(back_populates="jobs")
+
+
+class DeliveryProfileVersion(Base):
+    __tablename__ = "delivery_profile_versions"
+    __table_args__ = (
+        UniqueConstraint(
+            "workspace_id",
+            "profile_id",
+            "version_number",
+            name="uq_delivery_profile_version",
+        ),
+        Index(
+            "ix_delivery_profile_active",
+            "workspace_id",
+            "profile_id",
+            "active",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    profile_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    version_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    profile_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class ReviewApproval(Base):
+    __tablename__ = "review_approvals"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "project_id", name="uq_review_approval_project"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    job_id: Mapped[str] = mapped_column(ForeignKey("review_jobs.id", ondelete="CASCADE"), nullable=False)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id", ondelete="CASCADE"), nullable=False)
+    asset_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    reviewer_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    reviewer_user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    reviewer_user: Mapped["User | None"] = relationship(foreign_keys=[reviewer_user_id])
+    approved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class Rubric(Base):
+    __tablename__ = "rubrics"
+    __table_args__ = (UniqueConstraint("workspace_id", "video_type", "version", name="uq_rubric_version"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    video_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    criteria_json: Mapped[list[dict]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class AIResponseCache(Base):
+    __tablename__ = "ai_response_cache"
+    __table_args__ = (
+        UniqueConstraint(
+            "workspace_id",
+            "operation",
+            "content_hash",
+            "model",
+            "prompt_version",
+            "rubric_version",
+            "prompt_hash",
+            name="uq_ai_response_cache_key",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    operation: Mapped[str] = mapped_column(String(64), nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    model: Mapped[str] = mapped_column(String(128), nullable=False)
+    prompt_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    rubric_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    prompt_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    response_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class Finding(Base):
+    __tablename__ = "findings"
+    __table_args__ = (
+        Index(
+            "uq_findings_job_dedupe",
+            "workspace_id",
+            "job_id",
+            "dedupe_key",
+            unique=True,
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey("review_jobs.id", ondelete="CASCADE"), nullable=False, index=True)
+    dedupe_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    code: Mapped[str] = mapped_column(String(100), nullable=False)
+    category: Mapped[str] = mapped_column(String(32), default="technical", nullable=False)
+    severity: Mapped[str] = mapped_column(String(24), nullable=False)
+    title: Mapped[str] = mapped_column(String(240), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    suggested_fix: Mapped[str] = mapped_column("recommendation", Text, nullable=False)
+    ai_generated_shot: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        server_default="0",
+        nullable=False,
+    )
+    regeneration_prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    confidence: Mapped[float] = mapped_column(nullable=False)
+    rubric_version: Mapped[int] = mapped_column(Integer, default=1, server_default="1", nullable=False)
+    human_verification_required: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    speech_language: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    merged_sources: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(24), default="not_required", nullable=False)
+    verification_source: Mapped[str] = mapped_column(String(24), default="original", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    evidence: Mapped[list["EvidenceRecord"]] = relationship(
+        back_populates="finding", cascade="all, delete-orphan"
+    )
+
+
+class ClientReportLink(Base):
+    __tablename__ = "client_report_links"
+    __table_args__ = (
+        UniqueConstraint("token_hash", name="uq_client_report_links_token_hash"),
+        Index("ix_client_report_links_workspace_job", "workspace_id", "job_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey("review_jobs.id", ondelete="CASCADE"), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_by_user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class EvidenceRecord(Base):
+    __tablename__ = "evidence"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    finding_id: Mapped[str] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"), nullable=False, index=True)
+    asset_id: Mapped[str | None] = mapped_column(ForeignKey("assets.id", ondelete="SET NULL"), nullable=True)
+    start_seconds: Mapped[float] = mapped_column(nullable=False)
+    end_seconds: Mapped[float] = mapped_column(nullable=False)
+    evidence_type: Mapped[str] = mapped_column(String(48), nullable=False)
+    evidence_class: Mapped[str] = mapped_column(String(1), default="A", nullable=False)
+    quote_or_observation: Mapped[str] = mapped_column(Text, nullable=False)
+    reviewer: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    finding: Mapped[Finding] = relationship(back_populates="evidence")
+
+
+class ReviewerDecision(Base):
+    __tablename__ = "reviewer_decisions"
+    __table_args__ = (UniqueConstraint("workspace_id", "finding_id", name="uq_reviewer_decision"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    finding_id: Mapped[str] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"), nullable=False)
+    reviewer_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    reviewer_user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    reviewer_user: Mapped["User | None"] = relationship(foreign_keys=[reviewer_user_id])
+    decision: Mapped[str] = mapped_column(String(32), nullable=False)
+    comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class VersionFindingMatch(Base):
+    __tablename__ = "version_finding_matches"
+    __table_args__ = (
+        UniqueConstraint(
+            "workspace_id",
+            "project_id",
+            "before_version",
+            "after_version",
+            "before_finding_id",
+            name="uq_version_match_before",
+        ),
+        UniqueConstraint(
+            "workspace_id",
+            "project_id",
+            "before_version",
+            "after_version",
+            "after_finding_id",
+            name="uq_version_match_after",
+        ),
+        Index("ix_version_matches_workspace_project", "workspace_id", "project_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    before_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    after_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    before_finding_id: Mapped[str] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"), nullable=False)
+    after_finding_id: Mapped[str] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"), nullable=False)
+    reviewer_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class ConsentRecord(Base):
+    __tablename__ = "consent_records"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    consent_type: Mapped[str] = mapped_column(String(80), nullable=False)
+    granted: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    details_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class FilmScene(Base):
+    __tablename__ = "film_scenes"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "project_id", "scene_id", name="uq_film_scene"),
+        Index("ix_film_scenes_story_order", "workspace_id", "project_id", "story_order"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    scene_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    story_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    story_pass_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    shot_pass_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    data_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    intentional_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=utc_now,
+        onupdate=utc_now,
+        nullable=False,
+    )
+
+
+class OutcomeRecord(Base):
+    __tablename__ = "outcome_records"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    asset_id: Mapped[str | None] = mapped_column(ForeignKey("assets.id", ondelete="SET NULL"), nullable=True)
+    job_id: Mapped[str | None] = mapped_column(ForeignKey("review_jobs.id", ondelete="SET NULL"), nullable=True)
+    creative_version_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    platform_account: Mapped[str] = mapped_column(String(240), nullable=False)
+    goal: Mapped[str] = mapped_column(String(240), nullable=False)
+    metric_definition: Mapped[str] = mapped_column(String(500), nullable=False)
+    observation_horizon: Mapped[str] = mapped_column(String(120), nullable=False)
+    spend: Mapped[str] = mapped_column(String(120), nullable=False)
+    audience: Mapped[str] = mapped_column(String(500), nullable=False)
+    placements: Mapped[str] = mapped_column(String(500), nullable=False)
+    consent: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    client_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    media_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    metric_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    value_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    pre_release_findings_json: Mapped[list[dict]] = mapped_column(
+        JSON,
+        default=list,
+        server_default="[]",
+        nullable=False,
+    )
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "email", name="uq_users_workspace_email"),
+        CheckConstraint(
+            "role IN ('admin', 'producer', 'creative_director', 'editor', 'marketer', "
+            "'qc_lead', 'legal_reviewer', 'client', 'reviewer')",
+            name="ck_users_role",
+        ),
+        Index("ix_users_workspace", "workspace_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    email: Mapped[str] = mapped_column(String(320), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(160), nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(512), nullable=False)
+    role: Mapped[str] = mapped_column(String(24), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class LoginSession(Base):
+    __tablename__ = "login_sessions"
+    __table_args__ = (Index("ix_login_sessions_expires_at", "expires_at"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class LoginAttempt(Base):
+    __tablename__ = "login_attempts"
+    __table_args__ = (Index("ix_login_attempts_key_created", "key_hash", "created_at"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    key_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class AssetDeletionLog(Base):
+    __tablename__ = "asset_deletion_logs"
+    __table_args__ = (
+        Index("ix_asset_deletion_logs_workspace_project", "workspace_id", "project_id", "deleted_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    asset_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    asset_category: Mapped[str] = mapped_column(String(48), nullable=False)
+    uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    deleted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    retention_days: Mapped[int] = mapped_column(Integer, nullable=False)
+    reason: Mapped[str] = mapped_column(String(24), nullable=False)
+    deleted_by_user_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+    __table_args__ = (
+        Index("ix_audit_logs_workspace_created", "workspace_id", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    actor_user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    actor_email: Mapped[str] = mapped_column(String(320), nullable=False)
+    action: Mapped[str] = mapped_column(String(80), nullable=False)
+    entity_type: Mapped[str] = mapped_column(String(80), nullable=False)
+    entity_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    details_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class CreativeProfile(Base):
+    """Tags and a visual fingerprint for one video, used by the creative library."""
+
+    __tablename__ = "creative_profiles"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "asset_id", name="uq_creative_profile_asset"),
+        Index("ix_creative_profiles_workspace_created", "workspace_id", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id", ondelete="CASCADE"), nullable=False)
+    job_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    source: Mapped[str] = mapped_column(String(24), default="internal", server_default="internal", nullable=False)
+    brand: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    source_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    video_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    platform: Mapped[str] = mapped_column(String(240), nullable=False)
+    duration_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    aspect_ratio: Mapped[float | None] = mapped_column(Float, nullable=True)
+    measured_tags_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    ai_tags_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    ai_tags_status: Mapped[str] = mapped_column(String(24), default="not_run", server_default="not_run", nullable=False)
+    ai_tags_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    fingerprint_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class CreativeSet(Base):
+    """A group of ads checked together for creative diversity."""
+
+    __tablename__ = "creative_sets"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    platform: Mapped[str] = mapped_column(String(40), nullable=False)
+    profile_ids_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    created_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class BrandKit(Base):
+    """A client's brand rules used for brand compliance checks."""
+
+    __tablename__ = "brand_kits"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    brand_names_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    colours_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    required_disclaimers_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    banned_terms_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    allowed_claims_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    tone_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Client preference memory: directions the client approved or rejected, and free notes.
+    approved_directions_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    rejected_directions_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    preference_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class ProjectBrandKit(Base):
+    __tablename__ = "project_brand_kits"
+
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True)
+    brand_kit_id: Mapped[str] = mapped_column(ForeignKey("brand_kits.id", ondelete="CASCADE"), nullable=False)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+
+
+class AdPlatformLink(Base):
+    """Links an uploaded video version to its ad or video ID on Meta or YouTube."""
+
+    __tablename__ = "ad_platform_links"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "platform", "external_id", name="uq_ad_platform_link"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id", ondelete="CASCADE"), nullable=False)
+    platform: Mapped[str] = mapped_column(String(16), nullable=False)
+    external_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    account_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    client_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    consent: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_sync_status: Mapped[str] = mapped_column(String(24), default="never", server_default="never", nullable=False)
+    last_sync_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class VersionFamily(Base):
+    """A master video and its cutdowns, formats and language versions."""
+
+    __tablename__ = "version_families"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    master_asset_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    members_json: Mapped[list[dict]] = mapped_column(JSON, default=list, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class FindingArtifactLabel(Base):
+    """A reviewer's artifact category for a finding on an AI-generated shot."""
+
+    __tablename__ = "finding_artifact_labels"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    finding_id: Mapped[str] = mapped_column(
+        ForeignKey("findings.id", ondelete="CASCADE"), nullable=False, unique=True
+    )
+    category: Mapped[str] = mapped_column(String(48), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    labelled_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class BenchmarkSetting(Base):
+    """Articog's quality benchmark for one workspace, set by management."""
+
+    __tablename__ = "benchmark_settings"
+
+    workspace_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    default_benchmark: Mapped[float] = mapped_column(Float, default=8.5, server_default="8.5", nullable=False)
+    mode: Mapped[str] = mapped_column(String(16), default="advisory", server_default="advisory", nullable=False)
+    require_all_parameters: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    category_overrides_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    brand_overrides_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    # Your own generation prices, e.g. {"seedance": {"per_second": 0.12}, "flux": {"per_image": 0.04}}.
+    generation_rates_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    updated_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class StageReview(Base):
+    """One version of a non-video creative asset (idea, script, sheet, image or audio) and its review."""
+
+    __tablename__ = "stage_reviews"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "project_id", "stage", "title", "version", name="uq_stage_review_version"),
+        Index("ix_stage_reviews_project_stage", "workspace_id", "project_id", "stage"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    stage: Mapped[str] = mapped_column(String(24), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    parent_review_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    batch_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+    asset_ids_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    text_content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    details_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    checks_json: Mapped[list[dict]] = mapped_column(JSON, default=list, nullable=False)
+    rubric_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    benchmark_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    ai_status: Mapped[str] = mapped_column(String(24), default="not_run", server_default="not_run", nullable=False)
+    ai_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cost_micros: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="checked", server_default="checked", nullable=False)
+    created_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    decision_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class ApprovedReference(Base):
+    """An approved character, location, product, prop, script or style reference, locked for a project."""
+
+    __tablename__ = "approved_references"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "project_id", "kind", "name", name="uq_approved_reference_name"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    kind: Mapped[str] = mapped_column(String(24), nullable=False)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    stage_review_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    asset_ids_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    locked: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1", nullable=False)
+    locked_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    locked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    unlock_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    embeddings_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class RevisionTask(Base):
+    """A correction an editor must make, created from a finding or a below-benchmark parameter."""
+
+    __tablename__ = "revision_tasks"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "source_type", "source_id", name="uq_revision_task_source"),
+        Index("ix_revision_tasks_project_status", "workspace_id", "project_id", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    source_type: Mapped[str] = mapped_column(String(24), nullable=False)
+    source_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    job_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    stage_review_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    asset_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    title: Mapped[str] = mapped_column(String(240), nullable=False)
+    problem: Mapped[str] = mapped_column(Text, nullable=False)
+    why_it_matters: Mapped[str | None] = mapped_column(Text, nullable=True)
+    required_correction: Mapped[str] = mapped_column(Text, nullable=False)
+    correction_method: Mapped[str] = mapped_column(String(32), nullable=False)
+    severity: Mapped[str] = mapped_column(String(24), nullable=False)
+    parameter_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    area: Mapped[str] = mapped_column(String(48), default="other", server_default="other", nullable=False)
+    current_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    required_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    start_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    end_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    shot_label: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    target_model: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    original_prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    negative_prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    keep_unchanged_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    reference_ids_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    assignee_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    status: Mapped[str] = mapped_column(String(16), default="open", server_default="open", nullable=False)
+    due_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    estimated_cost_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
+    verification_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class CalibrationCase(Base):
+    """Human ratings for one reviewed asset, used to measure how closely the AI agrees with reviewers."""
+
+    __tablename__ = "calibration_cases"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    rubric_id: Mapped[str] = mapped_column(String(48), nullable=False)
+    subject_type: Mapped[str] = mapped_column(String(16), nullable=False)
+    subject_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    case_tags_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    ratings_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    adjudicated_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    expected_findings_json: Mapped[list[dict]] = mapped_column(JSON, default=list, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class GenerationRecord(Base):
+    """Provenance for a generated asset: which tool, prompt and references produced it."""
+
+    __tablename__ = "generation_records"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id", ondelete="CASCADE"), nullable=False, unique=True)
+    tool: Mapped[str] = mapped_column(String(40), nullable=False)
+    model_version: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    negative_prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reference_ids_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    parent_asset_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    settings_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    content_credentials_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)

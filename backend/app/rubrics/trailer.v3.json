@@ -1,0 +1,228 @@
+{
+  "rubric_id": "trailer",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "opening_hook",
+      "label": "Opening hook",
+      "question": "Do the first 3 to 4 seconds make clear what the video is about and give a reason to keep watching?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "How fast the viewer learns the product, problem or result, and whether the opening stops the scroll.",
+      "evidence": "Timestamp of the first frame or line that states the product, problem or result.",
+      "anchors": {
+        "4": "It is unclear what the video is about until after 6 seconds.",
+        "8": "Clear by 4 to 5 seconds, or clear but visually weak.",
+        "10": "Within 3 seconds the viewer knows what it is about and has a reason to stay."
+      },
+      "deductions": [
+        "Story-style build-up before the product or problem appears",
+        "Logo-only or abstract opening",
+        "Opening text unreadable on a phone"
+      ]
+    },
+    {
+      "id": "genre_tone",
+      "label": "Genre and tone",
+      "question": "Is the genre and tone clear from the start?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Genre signals and tonal consistency.",
+      "evidence": "Opening and key moments.",
+      "anchors": {
+        "4": "Genre unclear.",
+        "8": "Clear with mixed signals.",
+        "10": "Unmistakable genre and tone."
+      },
+      "deductions": []
+    },
+    {
+      "id": "build_rhythm",
+      "label": "Build and rhythm",
+      "question": "Does the trailer build in rhythm to a peak?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Escalation and cutting rhythm.",
+      "evidence": "Timestamps of build and peak.",
+      "anchors": {
+        "4": "Flat rhythm.",
+        "8": "Builds with one lull.",
+        "10": "A perfect build to the peak."
+      },
+      "deductions": []
+    },
+    {
+      "id": "stakes_question",
+      "label": "Stakes and question",
+      "question": "Are the stakes and central question clear and intriguing?",
+      "weight": 11,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity of stakes and the question.",
+      "evidence": "Where stakes are set.",
+      "anchors": {
+        "4": "No stakes.",
+        "8": "Clear stakes, weak question.",
+        "10": "Gripping stakes and question."
+      },
+      "deductions": []
+    },
+    {
+      "id": "no_spoilers",
+      "label": "No spoilers",
+      "question": "Does it avoid giving away key twists or the ending?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Whether key reveals are shown.",
+      "evidence": "Any revealing shots.",
+      "anchors": {
+        "4": "Reveals a major twist.",
+        "8": "A minor reveal.",
+        "10": "Nothing important given away."
+      },
+      "deductions": []
+    },
+    {
+      "id": "title_cast_date",
+      "label": "Title, cast and date",
+      "question": "Are the title, cast and release details correct and readable?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Accuracy and readability of title cards.",
+      "evidence": "Title card frames.",
+      "anchors": {
+        "4": "Missing or wrong details.",
+        "8": "Correct but hard to read.",
+        "10": "Correct, clear and memorable."
+      },
+      "deductions": []
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design and mix",
+      "question": "Are music, effects and voice balanced, clean and supportive of the picture?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Mix balance, music fit, effects and technical sound quality.",
+      "evidence": "Timestamps where the mix fails or succeeds.",
+      "anchors": {
+        "4": "Music drowns the voice or the sound is distorted.",
+        "8": "Good mix with one unbalanced moment.",
+        "10": "A clean, balanced mix that lifts the picture."
+      },
+      "deductions": [
+        "Music louder than speech",
+        "Clipping or noise"
+      ]
+    },
+    {
+      "id": "editing_transitions",
+      "label": "Editing and transitions",
+      "question": "Are cuts and transitions clean, motivated and continuous?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Cut timing, continuity across cuts and transition choices.",
+      "evidence": "Timestamps of jarring or excellent cuts.",
+      "anchors": {
+        "4": "Jarring cuts or continuity breaks that confuse the viewer.",
+        "8": "Clean apart from one awkward cut.",
+        "10": "Every cut is motivated and invisible or deliberately expressive."
+      },
+      "deductions": [
+        "Jump cuts without purpose",
+        "Continuity errors across cuts"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    },
+    {
+      "id": "character_consistency",
+      "label": "Character consistency",
+      "question": "Do characters match the approved character references in every shot?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Face, body, age, wardrobe, hair and accessories against the locked character sheets and across shots.",
+      "evidence": "Frames compared with the approved reference.",
+      "anchors": {
+        "4": "A main character changes face or wardrobe between shots.",
+        "8": "Consistent apart from one small detail change.",
+        "10": "Identical to the approved references in every shot."
+      },
+      "deductions": [
+        "Face drift",
+        "Wardrobe or hair change",
+        "Age change"
+      ]
+    },
+    {
+      "id": "color_grading",
+      "label": "Colour grading",
+      "question": "Is the colour grade consistent across shots and right for the brand and mood?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shot-to-shot colour and exposure match, skin tones and brand colours.",
+      "evidence": "Frames from shots that should match.",
+      "anchors": {
+        "4": "Shots clearly do not match; skin tones look wrong.",
+        "8": "Consistent with one shot slightly off.",
+        "10": "A consistent, deliberate grade that suits the brand."
+      },
+      "deductions": [
+        "Shot-to-shot colour jumps",
+        "Unnatural skin tones"
+      ]
+    },
+    {
+      "id": "text_subtitles",
+      "label": "Text and subtitles",
+      "question": "Is all on-screen text correct, readable, in safe zones and in sync?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Spelling against the approved script, size, contrast, timing and platform safe zones.",
+      "evidence": "Frames of each text element.",
+      "anchors": {
+        "4": "Wrong or unreadable text, or text hidden by the platform interface.",
+        "8": "Correct and readable with one timing or size issue.",
+        "10": "Every word correct, readable on a phone and well timed."
+      },
+      "deductions": [
+        "Spelling errors",
+        "Text inside platform UI zones",
+        "Subtitles out of sync"
+      ]
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": []
+}

@@ -1,0 +1,205 @@
+{
+  "rubric_id": "character_sheet",
+  "version": 1,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "facial_identity",
+      "label": "Facial identity consistency",
+      "question": "Is the face identical across every view?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Is the face identical across every view?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Facial identity consistency is weak or missing in key views.",
+        "8": "Facial identity consistency is good with one gap.",
+        "10": "Facial identity consistency is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "view_consistency",
+      "label": "Front, side and rear view consistency",
+      "question": "Do front, side and rear views show the same character?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Do front, side and rear views show the same character?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Front, side and rear view consistency is weak or missing in key views.",
+        "8": "Front, side and rear view consistency is good with one gap.",
+        "10": "Front, side and rear view consistency is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "anatomical_accuracy",
+      "label": "Anatomical accuracy",
+      "question": "Are hands, limbs and proportions anatomically correct?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are hands, limbs and proportions anatomically correct?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Anatomical accuracy is weak or missing in key views.",
+        "8": "Anatomical accuracy is good with one gap.",
+        "10": "Anatomical accuracy is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "production_completeness",
+      "label": "Production completeness",
+      "question": "Does the sheet contain every view and expression production needs?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Does the sheet contain every view and expression production needs?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Production completeness is weak or missing in key views.",
+        "8": "Production completeness is good with one gap.",
+        "10": "Production completeness is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "body_proportions",
+      "label": "Body proportions",
+      "question": "Are body proportions consistent across views?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are body proportions consistent across views?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Body proportions is weak or missing in key views.",
+        "8": "Body proportions is good with one gap.",
+        "10": "Body proportions is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "age_appearance",
+      "label": "Age and appearance alignment",
+      "question": "Do age and appearance match the character brief?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Do age and appearance match the character brief?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Age and appearance alignment is weak or missing in key views.",
+        "8": "Age and appearance alignment is good with one gap.",
+        "10": "Age and appearance alignment is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "clothing",
+      "label": "Clothing consistency",
+      "question": "Is wardrobe identical across views?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is wardrobe identical across views?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Clothing consistency is weak or missing in key views.",
+        "8": "Clothing consistency is good with one gap.",
+        "10": "Clothing consistency is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "hair_accessories",
+      "label": "Hair and accessories",
+      "question": "Are hair and accessories consistent?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are hair and accessories consistent?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Hair and accessories is weak or missing in key views.",
+        "8": "Hair and accessories is good with one gap.",
+        "10": "Hair and accessories is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "expressions",
+      "label": "Expression references",
+      "question": "Are the needed expressions included and consistent?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are the needed expressions included and consistent?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Expression references is weak or missing in key views.",
+        "8": "Expression references is good with one gap.",
+        "10": "Expression references is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "skin_tone",
+      "label": "Skin tone consistency",
+      "question": "Is skin tone consistent across views and lighting?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is skin tone consistent across views and lighting?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Skin tone consistency is weak or missing in key views.",
+        "8": "Skin tone consistency is good with one gap.",
+        "10": "Skin tone consistency is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "personality",
+      "label": "Character personality alignment",
+      "question": "Do look and pose express the character's personality?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Do look and pose express the character's personality?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Character personality alignment is weak or missing in key views.",
+        "8": "Character personality alignment is good with one gap.",
+        "10": "Character personality alignment is complete and exact in every view."
+      },
+      "deductions": []
+    },
+    {
+      "id": "reference_clarity",
+      "label": "Reference image clarity",
+      "question": "Are the images sharp, well lit and on clean backgrounds?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Are the images sharp, well lit and on clean backgrounds?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Reference image clarity is weak or missing in key views.",
+        "8": "Reference image clarity is good with one gap.",
+        "10": "Reference image clarity is complete and exact in every view."
+      },
+      "deductions": []
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "This rubric reviews a character sheet before production continues."
+  ]
+}

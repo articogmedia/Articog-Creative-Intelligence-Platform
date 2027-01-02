@@ -1,0 +1,247 @@
+name: articog
+
+x-backend-environment: &backend-environment
+  ENVIRONMENT: ${ENVIRONMENT:-production}
+  DATABASE_URL: ${DATABASE_URL:-sqlite:////data/articog.db}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+  ALLOWED_ORIGINS: '${ALLOWED_ORIGINS:-["http://localhost:3000"]}'
+  ASSET_SIGNING_SECRET: ${ASSET_SIGNING_SECRET:?Set ASSET_SIGNING_SECRET in the environment or root .env}
+  PRIVATE_STORAGE_DIR: /var/lib/articog/private_assets
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_SESSION_TOKEN: ${S3_SESSION_TOKEN:-}
+  S3_SERVER_SIDE_ENCRYPTION: ${S3_SERVER_SIDE_ENCRYPTION:-AES256}
+  S3_KMS_KEY_ID: ${S3_KMS_KEY_ID:-}
+  MALWARE_SCAN_ENABLED: ${MALWARE_SCAN_ENABLED:-false}
+  MALWARE_SCANNER: ${MALWARE_SCANNER:-clamav}
+  CLAMAV_HOST: ${CLAMAV_HOST:-127.0.0.1}
+  CLAMAV_PORT: ${CLAMAV_PORT:-3310}
+  CLAMAV_TIMEOUT_SECONDS: ${CLAMAV_TIMEOUT_SECONDS:-30}
+  ARTICOG_SAFE_ZONE_CONFIG_JSON: ${ARTICOG_SAFE_ZONE_CONFIG_JSON:-}
+  MAX_VIDEO_BYTES: ${MAX_VIDEO_BYTES:-2147483648}
+  MAX_REFERENCE_BYTES: ${MAX_REFERENCE_BYTES:-26214400}
+  MAX_VISUAL_REFERENCE_FILE_BYTES: ${MAX_VISUAL_REFERENCE_FILE_BYTES:-5242880}
+  MAX_VISUAL_REFERENCE_TOTAL_BYTES: ${MAX_VISUAL_REFERENCE_TOTAL_BYTES:-15728640}
+  MAX_APPROVED_SCRIPT_BYTES: ${MAX_APPROVED_SCRIPT_BYTES:-2097152}
+  MAX_GENERATED_IMAGE_BYTES: ${MAX_GENERATED_IMAGE_BYTES:-26214400}
+  MAX_AUDIO_BYTES: ${MAX_AUDIO_BYTES:-104857600}
+  FFMPEG_BIN: ${FFMPEG_BIN:-ffmpeg}
+  FFPROBE_BIN: ${FFPROBE_BIN:-ffprobe}
+  MEDIA_TIMEOUT_SECONDS: ${MEDIA_TIMEOUT_SECONDS:-120}
+  AI_PROVIDER: ${AI_PROVIDER:-gemini}
+  LOCAL_AI_BASE_URL: ${LOCAL_AI_BASE_URL:-}
+  LOCAL_AI_MODEL: ${LOCAL_AI_MODEL:-}
+  LOCAL_AI_TIMEOUT_SECONDS: ${LOCAL_AI_TIMEOUT_SECONDS:-90}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+  GEMINI_DETAILED_MODEL: ${GEMINI_DETAILED_MODEL:-}
+  GEMINI_FILM_COST_LIMIT_USD: ${GEMINI_FILM_COST_LIMIT_USD:-}
+  GEMINI_MODEL_PRICES_JSON: '${GEMINI_MODEL_PRICES_JSON:-}'
+  GEMINI_JOB_COST_LIMIT_USD: ${GEMINI_JOB_COST_LIMIT_USD:-2.00}
+  REVIEW_ESTIMATE_FIXED_SECONDS: ${REVIEW_ESTIMATE_FIXED_SECONDS:-75}
+  REVIEW_ESTIMATE_SECONDS_PER_VIDEO_MINUTE: ${REVIEW_ESTIMATE_SECONDS_PER_VIDEO_MINUTE:-35}
+  GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-30}
+  GEMINI_FILE_UPLOAD_TIMEOUT_SECONDS: ${GEMINI_FILE_UPLOAD_TIMEOUT_SECONDS:-1800}
+  GEMINI_FILE_PROCESSING_TIMEOUT_SECONDS: ${GEMINI_FILE_PROCESSING_TIMEOUT_SECONDS:-180}
+  GEMINI_CREATIVE_TIMEOUT_SECONDS: ${GEMINI_CREATIVE_TIMEOUT_SECONDS:-300}
+  AI_DRAFT_COST_LIMIT_USD: ${AI_DRAFT_COST_LIMIT_USD:-0.10}
+  META_ACCESS_TOKEN: ${META_ACCESS_TOKEN:-}
+  META_GRAPH_API_VERSION: ${META_GRAPH_API_VERSION:-v27.0}
+  YOUTUBE_OAUTH_CLIENT_ID: ${YOUTUBE_OAUTH_CLIENT_ID:-}
+  YOUTUBE_OAUTH_CLIENT_SECRET: ${YOUTUBE_OAUTH_CLIENT_SECRET:-}
+  YOUTUBE_OAUTH_REFRESH_TOKEN: ${YOUTUBE_OAUTH_REFRESH_TOKEN:-}
+  GENERATION_WEBHOOK_URL: ${GENERATION_WEBHOOK_URL:-}
+  GENERATION_WEBHOOK_SECRET: ${GENERATION_WEBHOOK_SECRET:-}
+  CONSISTENCY_EMBEDDER: ${CONSISTENCY_EMBEDDER:-local}
+  DINOV2_MODEL_PATH: ${DINOV2_MODEL_PATH:-}
+  SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+  RESULTS_SYNC_HOUR_UTC: ${RESULTS_SYNC_HOUR_UTC:--1}
+  GEMINI_MAX_RETRIES: ${GEMINI_MAX_RETRIES:-2}
+  GEMINI_RETRY_BASE_SECONDS: ${GEMINI_RETRY_BASE_SECONDS:-2}
+  GEMINI_RETRY_MAX_WAIT_SECONDS: ${GEMINI_RETRY_MAX_WAIT_SECONDS:-20}
+  GEMINI_VIDEO_FPS: ${GEMINI_VIDEO_FPS:-}
+  GEMINI_MEDIA_RESOLUTION: ${GEMINI_MEDIA_RESOLUTION:-}
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment: *backend-environment
+    command:
+      - sh
+      - -c
+      - python -m app.db.init_db && exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "${API_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-8000}:8000"
+    volumes:
+      - sqlite-data:/data
+      - private-assets:/var/lib/articog/private_assets
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3); assert json.load(r) == {'status': 'ok'}"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment: *backend-environment
+    command:
+      - celery
+      - -A
+      - app.services.jobs.tasks.celery_app
+      - worker
+      - --loglevel=${CELERY_LOG_LEVEL:-INFO}
+      - --pool=solo
+    volumes:
+      - sqlite-data:/data
+      - private-assets:/var/lib/articog/private_assets
+      - model-cache:/model-cache
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - celery
+        - -A
+        - app.services.jobs.tasks.celery_app
+        - inspect
+        - ping
+        - --timeout=5
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment: *backend-environment
+    command:
+      - celery
+      - -A
+      - app.services.jobs.tasks.celery_app
+      - beat
+      - --loglevel=${CELERY_LOG_LEVEL:-INFO}
+      - --schedule=/data/celerybeat-schedule
+    volumes:
+      - sqlite-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+      worker:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - celery
+        - -A
+        - app.services.jobs.tasks.celery_app
+        - inspect
+        - ping
+        - --timeout=5
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  postgres:
+    image: postgres:17.5-alpine3.21
+    profiles:
+      - postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-articog}
+      POSTGRES_USER: ${POSTGRES_USER:-articog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  minio:
+    image: minio/minio:RELEASE.2025-02-07T23-21-09Z
+    profiles:
+      - minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ARTICOG_API_URL: ${ARTICOG_API_URL:-http://api:8000}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      DEMO_SESSION_SECRET: ${DEMO_SESSION_SECRET:-}
+      PORT: 3000
+    ports:
+      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  sqlite-data:
+  private-assets:
+  model-cache:
+  postgres-data:
+  minio-data:

@@ -1,0 +1,252 @@
+{
+  "rubric_id": "youtube_ad",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "attract",
+      "label": "Attract (ABCD)",
+      "question": "Does the opening grab attention immediately, as Google's ABCD describes?",
+      "weight": 14,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Opening energy, tight framing and early action.",
+      "evidence": "First 5 seconds.",
+      "anchors": {
+        "4": "Slow, wide or static opening.",
+        "8": "Grabs attention with room to tighten.",
+        "10": "Impossible to skip."
+      },
+      "deductions": [
+        "Slow fade-in opening"
+      ]
+    },
+    {
+      "id": "brand",
+      "label": "Brand (ABCD)",
+      "question": "Is the brand shown and said early and often?",
+      "weight": 11,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Brand presence in the first 5 seconds and throughout.",
+      "evidence": "Timestamps of brand appearances and mentions.",
+      "anchors": {
+        "4": "Brand late or absent.",
+        "8": "Early but sparse.",
+        "10": "Early, frequent and natural."
+      },
+      "deductions": []
+    },
+    {
+      "id": "connect",
+      "label": "Connect (ABCD)",
+      "question": "Does it connect emotionally and explain the benefit?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Human connection and benefit clarity.",
+      "evidence": "Moments of connection and benefit.",
+      "anchors": {
+        "4": "No connection or benefit.",
+        "8": "Benefit clear, connection weak.",
+        "10": "Strong connection and clear benefit."
+      },
+      "deductions": []
+    },
+    {
+      "id": "direct",
+      "label": "Direct (ABCD)",
+      "question": "Does it ask viewers to take a specific action?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Call to action clarity and support.",
+      "evidence": "Call to action timestamp.",
+      "anchors": {
+        "4": "No call to action.",
+        "8": "Call to action present but weak.",
+        "10": "A clear, supported call to action."
+      },
+      "deductions": []
+    },
+    {
+      "id": "message_clarity",
+      "label": "Message clarity",
+      "question": "Is the main message, benefit or offer clear and believable, with one idea at a time?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Whether a viewer could repeat the single main point after one viewing.",
+      "evidence": "Timestamps where the benefit or offer is stated or shown.",
+      "anchors": {
+        "4": "Several competing messages; the main point is lost.",
+        "8": "The main point is clear but buried or repeated loosely.",
+        "10": "One clear, specific benefit or offer that is easy to repeat."
+      },
+      "deductions": [
+        "Unsupported claims",
+        "Jargon the audience would not use"
+      ]
+    },
+    {
+      "id": "audience_relevance",
+      "label": "Audience relevance",
+      "question": "Does the video speak to the stated audience's problem, language and setting?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Fit between people, setting, language and situation shown and the brief's audience.",
+      "evidence": "Moments that show who the video is for.",
+      "anchors": {
+        "4": "Aimed at a different audience from the brief.",
+        "8": "Right audience, but generic in setting or language.",
+        "10": "The audience would see themselves in it immediately."
+      },
+      "deductions": [
+        "Wrong age, region or language for the brief"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    },
+    {
+      "id": "character_consistency",
+      "label": "Character consistency",
+      "question": "Do characters match the approved character references in every shot?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Face, body, age, wardrobe, hair and accessories against the locked character sheets and across shots.",
+      "evidence": "Frames compared with the approved reference.",
+      "anchors": {
+        "4": "A main character changes face or wardrobe between shots.",
+        "8": "Consistent apart from one small detail change.",
+        "10": "Identical to the approved references in every shot."
+      },
+      "deductions": [
+        "Face drift",
+        "Wardrobe or hair change",
+        "Age change"
+      ]
+    },
+    {
+      "id": "product_accuracy",
+      "label": "Product accuracy",
+      "question": "Does the product match the client's real product and the approved product sheet exactly?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shape, logo, colour, labels, buttons and proportions against the approved product references.",
+      "evidence": "Frames of the product next to the reference.",
+      "anchors": {
+        "4": "The product is misrepresented: wrong shape, logo or label.",
+        "8": "Accurate apart from one minor detail that the client may not notice.",
+        "10": "Exactly the client's product in every shot."
+      },
+      "deductions": [
+        "Logo distortion",
+        "Product shape changes between frames",
+        "Wrong colour or label"
+      ]
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design and mix",
+      "question": "Are music, effects and voice balanced, clean and supportive of the picture?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Mix balance, music fit, effects and technical sound quality.",
+      "evidence": "Timestamps where the mix fails or succeeds.",
+      "anchors": {
+        "4": "Music drowns the voice or the sound is distorted.",
+        "8": "Good mix with one unbalanced moment.",
+        "10": "A clean, balanced mix that lifts the picture."
+      },
+      "deductions": [
+        "Music louder than speech",
+        "Clipping or noise"
+      ]
+    },
+    {
+      "id": "voiceover_quality",
+      "label": "Voiceover quality",
+      "question": "Is the voice clear, natural, correctly pronounced and right for the brand?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, pronunciation (including Telugu and Hindi), emotion and pacing of the voice.",
+      "evidence": "Timestamps of mispronounced or unnatural lines.",
+      "anchors": {
+        "4": "Hard to understand or clearly synthetic in a distracting way.",
+        "8": "Clear and natural with one weak line.",
+        "10": "Clear, natural and perfectly suited to the brand and audience."
+      },
+      "deductions": [
+        "Mispronounced brand or product name",
+        "Robotic delivery"
+      ]
+    },
+    {
+      "id": "editing_transitions",
+      "label": "Editing and transitions",
+      "question": "Are cuts and transitions clean, motivated and continuous?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Cut timing, continuity across cuts and transition choices.",
+      "evidence": "Timestamps of jarring or excellent cuts.",
+      "anchors": {
+        "4": "Jarring cuts or continuity breaks that confuse the viewer.",
+        "8": "Clean apart from one awkward cut.",
+        "10": "Every cut is motivated and invisible or deliberately expressive."
+      },
+      "deductions": [
+        "Jump cuts without purpose",
+        "Continuity errors across cuts"
+      ]
+    },
+    {
+      "id": "platform_suitability",
+      "label": "Platform suitability",
+      "question": "Do format, length, safe zones and sound choices suit the target platform?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Aspect ratio, duration, safe zones and sound-off readability for the placement.",
+      "evidence": "Technical details and frames near interface zones.",
+      "anchors": {
+        "4": "Wrong format or length for the platform.",
+        "8": "Suitable with one platform detail missed.",
+        "10": "Built natively for the platform."
+      },
+      "deductions": [
+        "Wrong aspect ratio",
+        "Too long for the placement"
+      ]
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "Skippable in-stream, non-skippable, bumper, Shorts and Demand Gen need separate format and goal rules."
+  ]
+}

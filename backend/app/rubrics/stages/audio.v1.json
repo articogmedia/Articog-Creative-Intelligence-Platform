@@ -1,0 +1,205 @@
+{
+  "rubric_id": "audio",
+  "version": 1,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "voice_clarity",
+      "label": "Voice clarity",
+      "question": "Is every word clear?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Is every word clear?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Hard to understand.",
+        "8": "Clear with one unclear line.",
+        "10": "Crystal clear."
+      },
+      "deductions": []
+    },
+    {
+      "id": "pronunciation",
+      "label": "Pronunciation and language",
+      "question": "Are names and words pronounced correctly, including Telugu and Hindi?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Are names and words pronounced correctly, including Telugu and Hindi?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Several errors.",
+        "8": "One error.",
+        "10": "Perfect."
+      },
+      "deductions": []
+    },
+    {
+      "id": "script_adherence",
+      "label": "Script adherence",
+      "question": "Does the recording match the approved script?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does the recording match the approved script?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Missing or changed lines.",
+        "8": "One small change.",
+        "10": "Word for word."
+      },
+      "deductions": []
+    },
+    {
+      "id": "delivery_emotion",
+      "label": "Delivery and emotion",
+      "question": "Is the delivery natural with the right emotion?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the delivery natural with the right emotion?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Flat or robotic.",
+        "8": "Natural with one flat line.",
+        "10": "Compelling."
+      },
+      "deductions": []
+    },
+    {
+      "id": "brand_voice",
+      "label": "Brand voice fit",
+      "question": "Does the voice suit the brand and audience?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does the voice suit the brand and audience?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Wrong voice.",
+        "8": "Acceptable.",
+        "10": "Perfect fit."
+      },
+      "deductions": []
+    },
+    {
+      "id": "pacing",
+      "label": "Pacing",
+      "question": "Is the speaking pace right for the duration?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the speaking pace right for the duration?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Rushed or slow.",
+        "8": "Slightly uneven.",
+        "10": "Perfect."
+      },
+      "deductions": []
+    },
+    {
+      "id": "music_fit",
+      "label": "Music fit",
+      "question": "Does the music suit the message and mood?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Does the music suit the message and mood?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Distracting.",
+        "8": "Suitable.",
+        "10": "Lifts the message."
+      },
+      "deductions": []
+    },
+    {
+      "id": "mix_balance",
+      "label": "Voice and music balance",
+      "question": "Is the voice always above the music?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the voice always above the music?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Music drowns the voice.",
+        "8": "One unbalanced moment.",
+        "10": "Perfectly balanced."
+      },
+      "deductions": []
+    },
+    {
+      "id": "loudness_technical",
+      "label": "Loudness and technical quality",
+      "question": "Are loudness and peaks within the delivery target, with no clipping?",
+      "weight": 9,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Are loudness and peaks within the delivery target, with no clipping?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Clipping or far off target.",
+        "8": "Slightly off target.",
+        "10": "On target."
+      },
+      "deductions": []
+    },
+    {
+      "id": "noise_artifacts",
+      "label": "Noise and artifacts",
+      "question": "Is it free of noise, clicks and synthesis artifacts?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is it free of noise, clicks and synthesis artifacts?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Obvious noise.",
+        "8": "Faint noise.",
+        "10": "Clean."
+      },
+      "deductions": []
+    },
+    {
+      "id": "sound_design",
+      "label": "Sound design",
+      "question": "Do effects support the message?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Do effects support the message?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Distracting.",
+        "8": "Fine.",
+        "10": "Excellent."
+      },
+      "deductions": []
+    },
+    {
+      "id": "cta_clarity",
+      "label": "Call to action",
+      "question": "Is the call to action clear and memorable when heard?",
+      "weight": 6,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Is the call to action clear and memorable when heard?",
+      "evidence": "Quote or point to the exact part of the asset.",
+      "anchors": {
+        "4": "Missing or unclear.",
+        "8": "Clear.",
+        "10": "Memorable."
+      },
+      "deductions": []
+    }
+  ],
+  "stop_hold_rules": [],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": [
+    "This rubric reviews a audio and voiceover before production continues."
+  ]
+}

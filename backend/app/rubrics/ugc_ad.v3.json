@@ -1,0 +1,261 @@
+{
+  "rubric_id": "ugc_ad",
+  "version": 3,
+  "scale": 10,
+  "criteria": [
+    {
+      "id": "authenticity",
+      "label": "Authenticity",
+      "question": "Does the delivery feel real, natural and believable?",
+      "weight": 12,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "Naturalness of people, speech and situations.",
+      "evidence": "Moments that feel real or staged.",
+      "anchors": {
+        "4": "Obviously scripted or fake.",
+        "8": "Mostly natural with one stiff moment.",
+        "10": "Completely believable."
+      },
+      "deductions": [
+        "Read-out-loud delivery"
+      ]
+    },
+    {
+      "id": "opening_hook",
+      "label": "Opening hook",
+      "question": "Do the first 3 to 4 seconds make clear what the video is about and give a reason to keep watching?",
+      "weight": 13,
+      "creative_director_marks": false,
+      "mandatory": true,
+      "measures": "How fast the viewer learns the product, problem or result, and whether the opening stops the scroll.",
+      "evidence": "Timestamp of the first frame or line that states the product, problem or result.",
+      "anchors": {
+        "4": "It is unclear what the video is about until after 6 seconds.",
+        "8": "Clear by 4 to 5 seconds, or clear but visually weak.",
+        "10": "Within 3 seconds the viewer knows what it is about and has a reason to stay."
+      },
+      "deductions": [
+        "Story-style build-up before the product or problem appears",
+        "Logo-only or abstract opening",
+        "Opening text unreadable on a phone"
+      ]
+    },
+    {
+      "id": "product_demonstration",
+      "label": "Product in use",
+      "question": "Is the product shown being used convincingly?",
+      "weight": 10,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "How clearly and believably the product is used.",
+      "evidence": "Timestamps of product use.",
+      "anchors": {
+        "4": "The product is never really shown in use.",
+        "8": "Shown in use but briefly or unclearly.",
+        "10": "Clear, convincing use that proves the benefit."
+      },
+      "deductions": []
+    },
+    {
+      "id": "message_clarity",
+      "label": "Message clarity",
+      "question": "Is the main message, benefit or offer clear and believable, with one idea at a time?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Whether a viewer could repeat the single main point after one viewing.",
+      "evidence": "Timestamps where the benefit or offer is stated or shown.",
+      "anchors": {
+        "4": "Several competing messages; the main point is lost.",
+        "8": "The main point is clear but buried or repeated loosely.",
+        "10": "One clear, specific benefit or offer that is easy to repeat."
+      },
+      "deductions": [
+        "Unsupported claims",
+        "Jargon the audience would not use"
+      ]
+    },
+    {
+      "id": "lip_sync",
+      "label": "Lip sync",
+      "question": "Do lips match the speech throughout?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Lip movement against audio.",
+      "evidence": "Timestamps of drift.",
+      "anchors": {
+        "4": "Visible drift in most lines.",
+        "8": "One line slightly out.",
+        "10": "Perfect sync."
+      },
+      "deductions": [
+        "Lip drift over 2 frames"
+      ]
+    },
+    {
+      "id": "voiceover_quality",
+      "label": "Voiceover quality",
+      "question": "Is the voice clear, natural, correctly pronounced and right for the brand?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, pronunciation (including Telugu and Hindi), emotion and pacing of the voice.",
+      "evidence": "Timestamps of mispronounced or unnatural lines.",
+      "anchors": {
+        "4": "Hard to understand or clearly synthetic in a distracting way.",
+        "8": "Clear and natural with one weak line.",
+        "10": "Clear, natural and perfectly suited to the brand and audience."
+      },
+      "deductions": [
+        "Mispronounced brand or product name",
+        "Robotic delivery"
+      ]
+    },
+    {
+      "id": "product_accuracy",
+      "label": "Product accuracy",
+      "question": "Does the product match the client's real product and the approved product sheet exactly?",
+      "weight": 8,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shape, logo, colour, labels, buttons and proportions against the approved product references.",
+      "evidence": "Frames of the product next to the reference.",
+      "anchors": {
+        "4": "The product is misrepresented: wrong shape, logo or label.",
+        "8": "Accurate apart from one minor detail that the client may not notice.",
+        "10": "Exactly the client's product in every shot."
+      },
+      "deductions": [
+        "Logo distortion",
+        "Product shape changes between frames",
+        "Wrong colour or label"
+      ]
+    },
+    {
+      "id": "audience_relevance",
+      "label": "Audience relevance",
+      "question": "Does the video speak to the stated audience's problem, language and setting?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Fit between people, setting, language and situation shown and the brief's audience.",
+      "evidence": "Moments that show who the video is for.",
+      "anchors": {
+        "4": "Aimed at a different audience from the brief.",
+        "8": "Right audience, but generic in setting or language.",
+        "10": "The audience would see themselves in it immediately."
+      },
+      "deductions": [
+        "Wrong age, region or language for the brief"
+      ]
+    },
+    {
+      "id": "pacing_retention",
+      "label": "Pacing and retention",
+      "question": "Does the pacing hold attention to the end without dead spots or rushed information?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Shot length, information density and dead stretches across the timeline.",
+      "evidence": "Timestamps of slow or overloaded stretches.",
+      "anchors": {
+        "4": "Long dead stretches or so dense it cannot be followed.",
+        "8": "Mostly well paced with one slow or rushed stretch.",
+        "10": "Every second earns its place; attention holds to the end."
+      },
+      "deductions": [
+        "Static stretch of 3 seconds or more with no reason",
+        "Opening slower than the format allows"
+      ]
+    },
+    {
+      "id": "text_subtitles",
+      "label": "Text and subtitles",
+      "question": "Is all on-screen text correct, readable, in safe zones and in sync?",
+      "weight": 5,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Spelling against the approved script, size, contrast, timing and platform safe zones.",
+      "evidence": "Frames of each text element.",
+      "anchors": {
+        "4": "Wrong or unreadable text, or text hidden by the platform interface.",
+        "8": "Correct and readable with one timing or size issue.",
+        "10": "Every word correct, readable on a phone and well timed."
+      },
+      "deductions": [
+        "Spelling errors",
+        "Text inside platform UI zones",
+        "Subtitles out of sync"
+      ]
+    },
+    {
+      "id": "cta_effectiveness",
+      "label": "Call to action",
+      "question": "Is there one clear, specific next step at the right moment?",
+      "weight": 7,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Clarity, specificity and timing of the call to action.",
+      "evidence": "Timestamp and wording of the call to action.",
+      "anchors": {
+        "4": "No call to action, or several conflicting ones.",
+        "8": "Clear call to action that could be more specific or prominent.",
+        "10": "One specific, urgent and easy next step."
+      },
+      "deductions": [
+        "Vague call to action",
+        "Call to action shown too briefly to read"
+      ]
+    },
+    {
+      "id": "platform_suitability",
+      "label": "Platform suitability",
+      "question": "Do format, length, safe zones and sound choices suit the target platform?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Aspect ratio, duration, safe zones and sound-off readability for the placement.",
+      "evidence": "Technical details and frames near interface zones.",
+      "anchors": {
+        "4": "Wrong format or length for the platform.",
+        "8": "Suitable with one platform detail missed.",
+        "10": "Built natively for the platform."
+      },
+      "deductions": [
+        "Wrong aspect ratio",
+        "Too long for the placement"
+      ]
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "question": "Is the picture sharp, well composed and free of visible generation artifacts?",
+      "weight": 4,
+      "creative_director_marks": false,
+      "mandatory": false,
+      "measures": "Sharpness, composition, exposure and AI artifacts such as warped hands, flicker or melting objects.",
+      "evidence": "Frames showing the best and worst visual moments.",
+      "anchors": {
+        "4": "Obvious artifacts or poor composition in key shots.",
+        "8": "Good overall with one minor artifact or weak frame.",
+        "10": "Clean, deliberate and artifact-free in every shot."
+      },
+      "deductions": [
+        "Warped hands or faces",
+        "Flicker or morphing",
+        "Blurry key shots"
+      ]
+    }
+  ],
+  "stop_hold_rules": [
+    {
+      "id": "ai_person_fake_testimonial",
+      "label": "STOP if an AI-made person claims to be a real customer or describes results they never had (FTC fake testimonial risk). The AI person should present the product, not pretend to have bought it."
+    }
+  ],
+  "objective_weights": {},
+  "evidence_requirements": [],
+  "profile_guidance": []
+}
